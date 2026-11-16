@@ -11,6 +11,7 @@ import RegisterSW from "@/components/shared/RegisterSW";
 import OrganizationSchema from "@/components/shared/OrganizationSchema";
 import { GoogleTagManager } from "@next/third-parties/google";
 import OfflineGuard from "@/components/shared/OfflineGuard";
+import ClickSound from "@/components/shared/ClickSound";
 
 const familjen = Familjen_Grotesk({
   subsets: ["latin"],
@@ -93,6 +94,7 @@ export default function RootLayout({
         <ScrollEffects />
         <RegisterSW />
         <OfflineGuard />
+        <ClickSound />
         {children}
       </body>
     </html>

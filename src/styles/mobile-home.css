@@ -382,18 +382,7 @@
   .mh-cta__ribs {
     position: absolute;
     left: 6px;
-    width: 16px;
-    background-image: linear-gradient(
-      90deg,
-      var(--rib) 0 1px,
-      transparent 1px 5px,
-      var(--rib) 5px 6px,
-      transparent 6px 10px,
-      var(--rib) 10px 11px,
-      transparent 11px 15px,
-      var(--rib) 15px 16px
-    );
-    --rib: rgba(0, 0, 0, 0.12);
+    width: 1px;
   }
   .mh-cta__label {
     position: relative;
@@ -419,8 +408,17 @@
     box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.15);
   }
   .mh-cta--light .mh-cta__ribs {
-    top: -4px;
-    height: 48px;
+    top: 1px;
+    height: 39px;
+    background: #cdcdcd;
+    box-shadow:
+      1px 0 0 0 #f4f4f4,
+      5px 0 0 0 #cdcdcd,
+      6px 0 0 0 #f4f4f4,
+      10px 0 0 0 #cdcdcd,
+      11px 0 0 0 #f4f4f4,
+      15px 0 0 0 #cdcdcd,
+      16px 0 0 0 #f4f4f4;
   }
   .mh-cta--light .mh-cta__label {
     font-family: var(--mh-body);
@@ -453,7 +451,16 @@
   }
   .mh-cta--dark .mh-cta__ribs {
     top: 0;
-    height: 44px;
+    height: 41px;
+    background: #0a0a0a;
+    box-shadow:
+      1px 0 0 0 #363636,
+      5px 0 0 0 #0a0a0a,
+      6px 0 0 0 #363636,
+      10px 0 0 0 #0a0a0a,
+      11px 0 0 0 #363636,
+      15px 0 0 0 #0a0a0a,
+      16px 0 0 0 #363636;
   }
   .mh-cta--dark .mh-cta__label {
     font-family: var(--mh-geist);
@@ -782,7 +789,8 @@
     margin-top: 32px;
   }
   .mh-process__h2 {
-    height: 113px;
+    height: auto;
+    margin-bottom: 16px;
     padding-top: 2px;
     font-size: 30.4px;
     line-height: 31.616px;
