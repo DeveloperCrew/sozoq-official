@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>SOZOQ – Offline</title>
+    <style>
+      @font-face {
+        font-family: "Lunchtime Doubly So";
+        src: url("/fonts/LunchtimeDoublySo.ttf") format("truetype");
+        font-weight: 400;
+        font-display: swap;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+
+      .nf {
+        --u: min(1px, calc(100vw / 720));
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(12 * var(--u));
+        overflow: hidden;
+        font-family: "Lunchtime Doubly So", ui-monospace, monospace;
+        color: #b51513;
+      }
+      .nf__stage {
+        position: relative;
+        flex-shrink: 0;
+        width: calc(675 * var(--u));
+        height: calc(472 * var(--u));
+      }
+      .nf__404,
+      .nf__title {
+        position: absolute;
+        left: calc(50% + 0.5 * var(--u));
+        transform: translateX(-50%);
+        margin: 0;
+        font-weight: 400;
+        line-height: normal;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .nf__404 {
+        top: 0;
+        font-size: calc(360 * var(--u));
+      }
+      .nf__title {
+        top: calc(358 * var(--u));
+        font-size: calc(64 * var(--u));
+      }
+      .nf__cat {
+        position: absolute;
+        top: calc(51 * var(--u));
+        left: calc(50% - 24.5 * var(--u));
+        transform: translateX(-50%);
+        width: calc(266 * var(--u));
+        height: calc(321 * var(--u));
+      }
+      .nf__cat img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .nf__btn {
+        position: relative;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        width: 141px;
+        height: 37px;
+        padding: 0 0 0 28px;
+        border: 0;
+        overflow: hidden;
+        background: #222;
+        border-radius: 8px 8px 10px 10px;
+        box-shadow:
+          0 5px 0 0 #070707,
+          0 5px 0 1px #2c2c2c,
+          0 12px 20px -8px #000;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          transform 90ms ease-out,
+          box-shadow 90ms ease-out;
+      }
+      .nf__btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 1px 0 0 #383838;
+        pointer-events: none;
+      }
+      .nf__btn-well {
+        position: relative;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 108px;
+        height: 25px;
+        background: #141414;
+        border-radius: 5px;
+        box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+        font:
+          500 14px "Familjen Grotesk",
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .nf__btn-ridge {
+        position: absolute;
+        top: 1px;
+        width: 1px;
+        height: 44px;
+        background: #0a0a0a;
+        box-shadow: 1px 0 0 0 #363636;
+      }
+      @media (hover: hover) {
+        .nf__btn:hover {
+          transform: translateY(1px);
+          box-shadow:
+            0 4px 0 0 #070707,
+            0 4px 0 1px #2c2c2c,
+            0 10px 16px -8px #000;
+        }
+      }
+      .nf__btn:active {
+        transform: translateY(5px);
+        box-shadow:
+          0 0 0 0 #070707,
+          0 0 0 1px #2c2c2c,
+          0 2px 4px -2px #000;
+      }
+      .nf__btn:focus-visible {
+        outline: 2px solid #222;
+        outline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nf__btn {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="nf">
+      <div class="nf__stage">
+        <p class="nf__404" aria-hidden="true">404</p>
+        <div class="nf__cat">
+          <img
+            src="/assets/images/cat-404.webp"
+            alt=""
+            width="266"
+            height="321"
+          />
+        </div>
+        <h1 class="nf__title">You're offline</h1>
+      </div>
+
+      <button type="button" class="nf__btn" id="retry">
+        <span class="nf__btn-ridge" style="left: 6px"></span>
+        <span class="nf__btn-ridge" style="left: 11px"></span>
+        <span class="nf__btn-ridge" style="left: 16px"></span>
+        <span class="nf__btn-ridge" style="left: 21px"></span>
+        <span class="nf__btn-well">Try again</span>
+      </button>
+    </main>
+
+    <script>
+      // Where to go back to: the page they were on (saved by OfflineGuard),
+      // or this same URL when the service worker served this page in its place.
+      function target() {
+        if (location.pathname !== "/offline.html") return location.href;
+        try {
+          return sessionStorage.getItem("sozoq:return") || "/";
+        } catch (e) {
+          return "/";
+        }
+      }
+      function retry() {
+        location.replace(target());
+      }
+      document.getElementById("retry").addEventListener("click", retry);
+      window.addEventListener("online", retry); // reconnect = auto return
+    </script>
+  </body>
+</html>
