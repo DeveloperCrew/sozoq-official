@@ -2299,6 +2299,23 @@ a.ct-card__value:hover {
   resize: none;
   field-sizing: content;
 }
+.cf-email {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.cf-email .cf-field__control {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.cf-email__btn {
+  flex: none;
+  padding: 0 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--red);
+}
 .cf-field__error {
   position: absolute;
   top: calc(100% + 1px);

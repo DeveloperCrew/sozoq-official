@@ -15,6 +15,26 @@ const ESCAPES: Record<string, string> = {
 };
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
+/* asks Google whether this token is real, was issued for OUR site, and which
+   verified email it belongs to. Returns null if anything is wrong. */
+async function verifyGoogleEmail(accessToken: string) {
+  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+  if (!clientId || !accessToken) return null;
+  try {
+    const res = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(accessToken)}`,
+      { cache: "no-store", signal: AbortSignal.timeout(8000) },
+    );
+    if (!res.ok) return null;
+    const j = await res.json();
+    if (j.aud !== clientId) return null;
+    if (String(j.email_verified) !== "true") return null;
+    return typeof j.email === "string" ? j.email.toLowerCase() : null;
+  } catch {
+    return null;
+  }
+}
+
 /* saves the enquiry to Google Sheets through a private Apps Script.
    Both values are server-only env vars – never sent to the browser.
    NOTE: the Apps Script now also receives `phone` – add a column for it. */
@@ -65,7 +85,12 @@ export async function POST(request: Request) {
 
   const name = clean(body.name, 120);
   const phone = clean(body.phone, 30);
-  const email = clean(body.email, 200); // optional
+  // email is required: only an email verified by Google is accepted
+  const googleToken = clean(body.googleToken, 4000);
+  const email = (await verifyGoogleEmail(googleToken)) ?? "";
+  if (!email) {
+    return NextResponse.json({ error: "email_unverified" }, { status: 400 });
+  }
   const service = clean(body.service, 80);
   const message = clean(body.message, 4000);
 

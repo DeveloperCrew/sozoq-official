@@ -14,16 +14,24 @@ interface FaqListProps {
 
 /* Home FAQ accordion (desktop Figma 4168:7358 · mobile 4130:4243).
    Items without an answer in the data are shown but don't expand. */
-export default function FaqList({ prefix, items, initialOpen, icon }: FaqListProps) {
+export default function FaqList({
+  prefix,
+  items,
+  initialOpen,
+  icon,
+}: FaqListProps) {
   const [open, setOpen] = useState(initialOpen);
 
   return (
-    <ul className={`${prefix}-faq__list`}>
+    <ul className={`${prefix}-faq__list`} data-no-sound>
       {items.map((f, i) => {
         const canOpen = Boolean(f.a);
         const isOpen = canOpen && open === i;
         return (
-          <li className={`${prefix}-faq__item${isOpen ? " is-open" : ""}`} key={f.q}>
+          <li
+            className={`${prefix}-faq__item${isOpen ? " is-open" : ""}`}
+            key={f.q}
+          >
             <button
               type="button"
               className={`${prefix}-faq__btn`}

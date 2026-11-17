@@ -4,6 +4,28 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import type { ContactFormErrors, ContactFormValues } from "@/types";
 
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
+
+type GoogleTokenClient = {
+  requestAccessToken: (o?: { prompt?: string }) => void;
+};
+declare global {
+  interface Window {
+    google?: {
+      accounts: {
+        oauth2: {
+          initTokenClient: (cfg: {
+            client_id: string;
+            scope: string;
+            prompt?: string;
+            callback: (r: { access_token?: string; error?: string }) => void;
+          }) => GoogleTokenClient;
+        };
+      };
+    };
+  }
+}
+
 const EMPTY: ContactFormValues = {
   name: "",
   phone: "",
@@ -46,9 +68,11 @@ function validate(v: ContactFormValues): ContactFormErrors {
   if (!/^\d{10}$/.test(phone)) {
     e.phone = "Please enter a valid 10-digit mobile number.";
   }
-  // email is optional, but must be valid when it is filled in
-  if (v.email.trim() && !EMAIL_RE.test(v.email.trim())) {
-    e.email = "Please enter a valid email.";
+  // email is required and can only come from the Google account chooser
+  if (!v.email.trim()) {
+    e.email = "Please select your Google account.";
+  } else if (!EMAIL_RE.test(v.email.trim())) {
+    e.email = "Please select a valid Google account.";
   }
   if (!v.service) e.service = "Please select a service.";
   return e;
@@ -178,6 +202,62 @@ export default function ContactForm({
   >("idle");
   const [waNotice, setWaNotice] = useState("");
 
+  /* verified Google email: the box is read-only, only the Google chooser fills it */
+  const [googleToken, setGoogleToken] = useState("");
+  const tokenClient = useRef<GoogleTokenClient | null>(null);
+
+  useEffect(() => {
+    if (!GOOGLE_CLIENT_ID) return;
+    const init = () => {
+      tokenClient.current = window.google!.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: "openid email",
+        prompt: "select_account", // always show the account list = "switch"
+        callback: async (resp) => {
+          if (!resp.access_token) return;
+          try {
+            const r = await fetch(
+              "https://www.googleapis.com/oauth2/v3/userinfo",
+              { headers: { Authorization: `Bearer ${resp.access_token}` } },
+            );
+            const u = await r.json();
+            if (u?.email) {
+              setValues((v) => ({ ...v, email: u.email }));
+              setGoogleToken(resp.access_token!);
+              setErrors((e) => ({ ...e, email: undefined }));
+            }
+          } catch {
+            setErrors((e) => ({
+              ...e,
+              email: "Could not read your Google account. Please try again.",
+            }));
+          }
+        },
+      });
+    };
+    if (window.google?.accounts) {
+      init();
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client";
+    s.async = true;
+    s.defer = true;
+    s.onload = init;
+    document.head.appendChild(s);
+  }, []);
+
+  function pickEmail() {
+    if (!tokenClient.current) {
+      setErrors((e) => ({
+        ...e,
+        email: "Google sign-in could not load. Please refresh and try again.",
+      }));
+      return;
+    }
+    tokenClient.current.requestAccessToken({ prompt: "select_account" });
+  }
+
   /* move keyboard / screen-reader focus to the new question after Next / Back */
   const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
   const moved = useRef(false);
@@ -233,9 +313,21 @@ export default function ContactForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, googleToken }),
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        const j = await res.json().catch(() => null);
+        if (j?.error === "email_unverified") {
+          // token expired (about 1 hour) or invalid: ask to pick the account again
+          setValues((v) => ({ ...v, email: "" }));
+          setGoogleToken("");
+          setErrors({ email: "Please select your Google account again." });
+          setStatus("idle");
+          goTo(0);
+          return;
+        }
+        throw new Error("Request failed");
+      }
       setStatus("success");
     } catch {
       setStatus("error");
@@ -267,6 +359,7 @@ export default function ContactForm({
     setValues(EMPTY);
     setErrors({});
     setWaNotice("");
+    setGoogleToken("");
     setStatus("idle");
     moved.current = false;
     setStep(0);
@@ -356,18 +449,29 @@ export default function ContactForm({
             />
           </Field>
 
-          <Field id="cf-email" label="Email ID" optional error={errors.email}>
-            <input
-              id="cf-email"
-              className="cf-field__control"
-              type="email"
-              name="email"
-              autoComplete="email"
-              value={values.email}
-              onChange={set("email")}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "cf-email-error" : undefined}
-            />
+          <Field id="cf-email" label="Email ID" error={errors.email}>
+            <div className="cf-email">
+              <input
+                id="cf-email"
+                className="cf-field__control"
+                type="email"
+                name="email"
+                autoComplete="off"
+                readOnly
+                placeholder="Choose your Google account"
+                value={values.email}
+                onClick={pickEmail}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "cf-email-error" : undefined}
+              />
+              <button
+                type="button"
+                className="cf-email__btn"
+                onClick={pickEmail}
+              >
+                {values.email ? "Switch" : "Select"}
+              </button>
+            </div>
           </Field>
         </div>
       );
