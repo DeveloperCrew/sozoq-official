@@ -1,0 +1,264 @@
+/*  fitside DASHBOARD – images placed exactly as in Figma (node 3895:4497)  */
+.case-fig__frame:has(
+  img[src*="dashboard-approach.webp"],
+  img[src*="dashboard-interface.webp"],
+  img[src*="dashboard-experience.webp"]
+) {
+  background: #eee;
+  border-radius: 18px;
+}
+.case-fig__img[src*="dashboard-approach.webp"] {
+  object-fit: contain;
+  left: 13.295%;
+  top: 16.644%;
+  width: 73.523%;
+  height: 66.739%;
+}
+.case-fig__img[src*="dashboard-interface.webp"] {
+  object-fit: contain;
+  left: 15.795%;
+  top: 13.018%;
+  width: 68.523%;
+  height: 74.159%;
+}
+.case-fig__img[src*="dashboard-experience.webp"] {
+  object-fit: contain;
+  left: 13.068%;
+  top: 17.633%;
+  width: 73.977%;
+  height: 64.762%;
+}
+.case-fig__frame--hero:has(.case-hero__img[src*="dashboard-hero.webp"]) {
+  background: #eee;
+}
+.case-hero__img[src*="dashboard-hero.webp"] {
+  left: 5.357%;
+  top: 2.417%;
+  width: 94.643%;
+  height: auto;
+  object-fit: contain;
+}
+.case-fig__frame--hero:has(
+    .case-hero__img[src*="dashboard-hero.webp"]
+  )::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 60.357%;
+  top: 85.045%;
+  width: 44.732%;
+  height: 21.299%;
+  background: #eee;
+  pointer-events: none;
+}
+.case-fig__frame--hero:has(.case-hero__img[src*="dashboard-hero.webp"])::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 37.946%;
+  top: 90.181%;
+  width: 44.732%;
+  height: 9.819%;
+  background: linear-gradient(to bottom, rgba(238, 238, 238, 0) 0%, #eee 100%);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .case-hero__img[src*="dashboard-hero.webp"] {
+    left: -11.7%;
+    top: 0;
+    width: 137%;
+    height: auto;
+    object-position: initial;
+  }
+  .case-fig__frame--hero:has(
+      .case-hero__img[src*="dashboard-hero.webp"]
+    )::before {
+    left: 64%;
+    top: 87.5%;
+    width: 40%;
+    height: 14%;
+  }
+  .case-fig__frame--hero:has(
+      .case-hero__img[src*="dashboard-hero.webp"]
+    )::after {
+    left: 0;
+    top: 88%;
+    width: 100%;
+    height: 12%;
+  }
+}
+/*  MEAL BOX case study (/work/mealbox)  */
+.case-fig__frame:has(
+  img[src*="mealbox-decision.webp"],
+  img[src*="mealbox-flow.webp"],
+  img[src*="mealbox-art-1.webp"],
+  img[src*="mealbox-art-2.webp"],
+  img[src*="mealbox-art-3.webp"],
+  img[src*="mealbox-art-4.webp"]
+) {
+  background: #eee;
+}
+.case-fig__frame:has(
+  img[src*="mealbox-decision.webp"],
+  img[src*="mealbox-flow.webp"]
+) {
+  border-radius: 18px;
+}
+.case-hero__img[src*="mealbox-hero.webp"] {
+  left: 24.394%;
+  top: 0;
+  width: 51.346%;
+  height: 100%;
+  object-fit: contain;
+}
+.case-fig__img[src*="mealbox-decision.webp"] {
+  object-fit: contain;
+  left: 26.136%;
+  top: 18.291%;
+  width: 47.614%;
+  height: 63.443%;
+}
+.case-fig__img[src*="mealbox-flow.webp"] {
+  object-fit: contain;
+  left: 26.591%;
+  top: 18.291%;
+  width: 46.818%;
+  height: 63.443%;
+}
+.case-fig__img[src*="mealbox-art-1.webp"] {
+  object-fit: contain;
+  left: 23.832%;
+  top: 22.337%;
+  width: 52.57%;
+  height: 55.016%;
+}
+.case-fig__img[src*="mealbox-art-2.webp"] {
+  object-fit: contain;
+  left: 38.785%;
+  top: 13.65%;
+  width: 22.43%;
+  height: 72.389%;
+}
+.case-fig__img[src*="mealbox-art-3.webp"] {
+  object-fit: contain;
+  left: 26.402%;
+  top: 15.408%;
+  width: 47.196%;
+  height: 69.493%;
+}
+.case-fig__img[src*="mealbox-art-4.webp"] {
+  object-fit: contain;
+  left: 39.252%;
+  top: 16.236%;
+  width: 21.729%;
+  height: 67.839%;
+}
+@media (max-width: 767px) {
+  .case-hero__img[src*="mealbox-hero.webp"] {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 50%;
+  }
+  .case-fig__frame:has(
+    img[src*="mealbox-decision.webp"],
+    img[src*="mealbox-flow.webp"]
+  ) {
+    border-radius: 12px;
+  }
+}
+@media (hover: hover) {
+  .contact__btn:hover {
+    transform: translateY(1px);
+    box-shadow:
+      0 4px 0 0 #070707,
+      0 4px 0 1px #2c2c2c,
+      0 10px 16px -8px #000;
+  }
+}
+.contact__btn:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 0 0 0 #070707,
+    0 0 0 1px #2c2c2c,
+    0 2px 4px -2px #000;
+}
+.contact__btn:focus-visible {
+  outline: 2px solid #eee;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact__btn {
+    transition: none;
+  }
+}
+/*  WORK PAGE (/work) – Figma 3979:6342 (1440px)  */
+.page--work .nav__link.is-current {
+  font-weight: 500;
+}
+@media (min-width: 768px) {
+  .page--work .nav__links li:first-child .nav__link {
+    width: 34px;
+  }
+}
+.work--page {
+  height: 1597px;
+  z-index: 1;
+}
+
+@media (max-width: 1279px) {
+  .work--page {
+    height: auto;
+    padding: 4px 0 0;
+  }
+}
+@media (max-width: 767px) {
+  .page--work .site-footer {
+    display: block;
+  }
+  .ct {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+}
+a,
+button,
+[role="button"],
+label,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button,
+[role="button"],
+img,
+svg,
+video {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input,
+textarea,
+select {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Contact form: "Send via [WhatsApp icon]" on mobile */
+@media (max-width: 767px) {
+  .row--header-home {
+    display: flex;
+    align-items: stretch;
+    height: auto;
+  }
+  .row--header-home .header__middle {
+    height: auto;
+    border: 0;
+    padding: 0 3px;
+  }
+  .work {
+    padding-bottom: 37px;
+  }
+}

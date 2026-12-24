@@ -1,0 +1,147 @@
+/* 404 page – Figma "404" frame (1440×900).
+   --u scales the design down on screens narrower than 720px. */
+@font-face {
+  font-family: "Lunchtime Doubly So";
+  src: url("/fonts/LunchtimeDoublySo.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.nf {
+  --u: min(1px, calc(100vw / 720));
+  --nf-pixel: "Lunchtime Doubly So", ui-monospace, monospace;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--u));
+  overflow: hidden;
+}
+
+.nf__stage {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(675 * var(--u));
+  height: calc(472 * var(--u));
+}
+
+.nf__404,
+.nf__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: var(--nf-pixel);
+  font-weight: 400;
+  line-height: normal;
+  color: var(--red);
+  text-align: center;
+  white-space: nowrap;
+}
+.nf__404 {
+  top: 0;
+  font-size: calc(360 * var(--u));
+}
+.nf__title {
+  top: calc(358 * var(--u));
+  font-size: calc(64 * var(--u));
+}
+
+.nf__cat {
+  position: absolute;
+  top: calc(51 * var(--u));
+  left: calc(50% - 24.5 * var(--u));
+  transform: translateX(-50%);
+  width: calc(266 * var(--u));
+  height: calc(321 * var(--u));
+  pointer-events: none;
+}
+.nf__cat img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* "Go home" – same ridged button as the footer CTA */
+.nf__btn {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  width: 141px;
+  height: 37px;
+  padding-left: 28px;
+  overflow: hidden;
+  background: #222;
+  border-radius: 8px 8px 10px 10px;
+  box-shadow:
+    0 5px 0 0 #070707,
+    0 5px 0 1px #2c2c2c,
+    0 12px 20px -8px #000;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms ease-out;
+}
+.nf__btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 0 #383838;
+  pointer-events: none;
+}
+.nf__btn-well {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 25px;
+  background: #141414;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #fff;
+  white-space: nowrap;
+}
+.nf__btn-ridge {
+  position: absolute;
+  top: 1px;
+  width: 1px;
+  height: 44px;
+  background: #0a0a0a;
+  box-shadow: 1px 0 0 0 #363636;
+}
+@media (hover: hover) {
+  .nf__btn:hover {
+    transform: translateY(1px);
+    box-shadow:
+      0 4px 0 0 #070707,
+      0 4px 0 1px #2c2c2c,
+      0 10px 16px -8px #000;
+  }
+}
+.nf__btn:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 0 0 0 #070707,
+    0 0 0 1px #2c2c2c,
+    0 2px 4px -2px #000;
+}
+.nf__btn:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf__btn {
+    transition: none;
+  }
+}
